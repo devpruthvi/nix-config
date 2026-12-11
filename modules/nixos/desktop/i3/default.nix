@@ -29,9 +29,9 @@
   # X server resources and startup commands
   services.xserver.displayManager.sessionCommands = ''
     # Auto-detect DPI based on monitor
-    MONITOR_WIDTH=$(${pkgs.xorg.xrandr}/bin/xrandr | grep ' connected primary' | grep -oP '\d+mm' | head -1 | grep -oP '\d+')
-    MONITOR_HEIGHT=$(${pkgs.xorg.xrandr}/bin/xrandr | grep ' connected primary' | grep -oP '\d+mm' | tail -1 | grep -oP '\d+')
-    RESOLUTION_WIDTH=$(${pkgs.xorg.xrandr}/bin/xrandr | grep ' connected primary' | grep -oP '\d+x\d+' | head -1 | cut -dx -f1)
+    MONITOR_WIDTH=$(${pkgs.xrandr}/bin/xrandr | grep ' connected primary' | grep -oP '\d+mm' | head -1 | grep -oP '\d+')
+    MONITOR_HEIGHT=$(${pkgs.xrandr}/bin/xrandr | grep ' connected primary' | grep -oP '\d+mm' | tail -1 | grep -oP '\d+')
+    RESOLUTION_WIDTH=$(${pkgs.xrandr}/bin/xrandr | grep ' connected primary' | grep -oP '\d+x\d+' | head -1 | cut -dx -f1)
 
     # Calculate DPI (default to 120 if detection fails)
     if [ -n "$MONITOR_WIDTH" ] && [ -n "$RESOLUTION_WIDTH" ] && [ "$MONITOR_WIDTH" -gt 0 ]; then
@@ -40,7 +40,7 @@
       DPI=120
     fi
 
-    ${pkgs.xorg.xrdb}/bin/xrdb -merge <<EOF
+    ${pkgs.xrdb}/bin/xrdb -merge <<EOF
     Xft.dpi: $DPI
     Xft.autohint: 0
     Xft.lcdfilter: lcddefault

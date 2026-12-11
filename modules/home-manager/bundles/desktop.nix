@@ -3,7 +3,7 @@
 # individual programs/* modules to pick and choose.
 #
 # macOS-only modules (aerospace, jankyborders, sketchybar) self-guard on
-# stdenv.isDarwin, so importing this bundle on Linux is a no-op for those.
+# stdenv.hostPlatform.isDarwin, so importing this bundle on Linux is a no-op for those.
 {...}: {
   imports = [
     ../programs/brave

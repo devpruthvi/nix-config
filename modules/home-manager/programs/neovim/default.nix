@@ -16,6 +16,8 @@ in {
     package = pkgs.neovim-unwrapped;
     defaultEditor = true;
     sideloadInitLua = true;
+    withRuby = false;
+    withPython3 = false;
 
     extraPackages =
       (with pkgs; [

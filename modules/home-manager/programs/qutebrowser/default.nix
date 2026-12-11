@@ -1,6 +1,6 @@
 {pkgs, ...}: let
   ghostty =
-    if pkgs.stdenv.isDarwin
+    if pkgs.stdenv.hostPlatform.isDarwin
     then pkgs.ghostty-bin
     else pkgs.ghostty;
   editor = "${ghostty}/bin/ghostty";

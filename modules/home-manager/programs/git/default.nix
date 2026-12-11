@@ -14,7 +14,7 @@
       user.email = lib.mkDefault userConfig.email;
       pull.rebase = "true";
       credential.helper = lib.mkDefault (
-        if pkgs.stdenv.isDarwin
+        if pkgs.stdenv.hostPlatform.isDarwin
         then "osxkeychain"
         else "cache --timeout=300"
       );

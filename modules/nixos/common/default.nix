@@ -29,7 +29,6 @@
     loader.efi.canTouchEfiVariables = true;
     loader.timeout = 30;
     consoleLogLevel = 0;
-    initrd.verbose = false;
     kernelParams = ["quiet" "splash" "rd.udev.log_level=3"];
     plymouth.enable = true;
   };
@@ -80,7 +79,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
 
   # User account

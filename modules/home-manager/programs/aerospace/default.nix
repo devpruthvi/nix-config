@@ -5,7 +5,7 @@
   dotfilesDir,
   ...
 }: {
-  config = lib.mkIf (pkgs.stdenv.isDarwin) {
+  config = lib.mkIf (pkgs.stdenv.hostPlatform.isDarwin) {
     # Ensure aerospace package installed
     programs.aerospace = {
       enable = true;

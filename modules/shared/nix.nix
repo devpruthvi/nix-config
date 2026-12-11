@@ -24,16 +24,16 @@
 
   # Nix settings
   nix.settings = {
-    experimental-features = "nix-command flakes";
-    auto-optimise-store = pkgs.stdenv.isLinux;
+    experimental-features = ["nix-command" "flakes"];
+    auto-optimise-store = pkgs.stdenv.hostPlatform.isLinux;
     extra-substituters = ["https://cache.numtide.com"];
     extra-trusted-public-keys = ["niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="];
   };
 
-  nix.optimise.automatic = pkgs.stdenv.isDarwin;
+  nix.optimise.automatic = pkgs.stdenv.hostPlatform.isDarwin;
 
   # Garbage collection
-  nix.gc = lib.mkIf pkgs.stdenv.isLinux {
+  nix.gc = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     automatic = true;
     dates = "weekly";
     options = "--delete-older-than 30d";

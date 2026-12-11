@@ -1,8 +1,8 @@
 {pkgs, ...}: {
   programs.rofi = {
     enable = true;
-    terminal = "${pkgs.ghostty}/bin/ghostty";
-    extraConfig = {
+    settings = {
+      terminal = "${pkgs.ghostty}/bin/ghostty";
       modi = "drun,run,window";
       show-icons = true;
       drun-display-format = "{name}";

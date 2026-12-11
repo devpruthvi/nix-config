@@ -38,7 +38,7 @@ in {
         "--max-context"
         "262144"
         "--vram-reserve-mib"
-        "544"
+        "2048" # loads before the desktop, so this must cover all GUI apps
         "--prefill"
         "16384" # as fast as auto here, with ~5GB more RAM free
       ];

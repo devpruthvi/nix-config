@@ -10,7 +10,8 @@
     ./hardware-configuration.nix
     ../../modules/nixos/common
     ../../modules/nixos/desktop/niri
-    ../../modules/nixos/llm/llamacpp.nix
+    ../../modules/nixos/llm/basalt
+    # ../../modules/nixos/llm/llamacpp.nix # alternative to basalt (same port)
     ../../modules/nixos/llm/llm-agents.nix
     ../../modules/nixos/virtualisation/docker.nix
     # udev rule so adv360-status can read the keyboard without root
